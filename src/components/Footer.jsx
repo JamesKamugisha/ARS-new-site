@@ -58,7 +58,13 @@ export default function Footer() {
       <div className="container">
         <div className="footer-bottom">
           <span>&copy; 2026 Assurance Residential Services LLC</span>
-          <span>Powered by ARS</span>
+          <div className="footer-bottom-end">
+            {/* A plain link, not a router Link: the scheduler is a separate app served at /scheduler. */}
+            <a href="/scheduler" className="footer-staff" aria-label="Staff sign-in to the scheduling app">
+              Staff
+            </a>
+            <span>Powered by ARS</span>
+          </div>
         </div>
       </div>
     </footer>
