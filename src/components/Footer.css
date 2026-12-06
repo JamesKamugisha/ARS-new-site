@@ -93,6 +93,34 @@
   color: rgba(255, 255, 255, 0.4);
 }
 
+.footer-bottom-end {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-staff {
+  display: inline-block;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-staff:hover {
+  border-color: var(--teal);
+  color: var(--white);
+}
+
+.footer-staff:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
 @media (max-width: 768px) {
   .footer-grid {
     grid-template-columns: 1fr;
