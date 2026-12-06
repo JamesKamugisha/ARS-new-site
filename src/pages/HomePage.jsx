@@ -4,6 +4,7 @@ import { motion, useInView } from 'framer-motion'
 import HeroSection from '../components/HeroSection'
 import ImagePlaceholder from '../components/ImagePlaceholder'
 import './HomePage.css'
+import { serviceAreas } from '../data/serviceAreas'
 
 function AnimatedSection({ children, className }) {
   const ref = useRef(null)
@@ -63,7 +64,6 @@ const services = [
   { num: '06', name: 'Transportation', desc: 'Safe and reliable transportation to appointments and activities.' },
 ]
 
-const locations = ['Auburn', 'Lewiston', 'Portland', 'Gray', 'Augusta', 'Bangor']
 
 export default function HomePage() {
   return (
@@ -123,14 +123,14 @@ export default function HomePage() {
       <AnimatedSection className="section locations-section">
         <div className="container">
           <span className="tag">Where We Serve</span>
-          <h2>Serving Communities Across Maine</h2>
+          <h2>Communities We Serve</h2>
           <div className="location-pills">
-            {locations.map((loc) => (
+            {serviceAreas.map((loc) => (
               <span key={loc} className="location-pill">{loc}</span>
             ))}
           </div>
           <p className="locations-note text-muted">
-            Our widespread presence ensures access to exceptional care throughout Maine.
+            Based in Lewiston, we provide care in Lewiston, Augusta and the surrounding communities.
           </p>
         </div>
       </AnimatedSection>
