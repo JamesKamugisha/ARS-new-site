@@ -61,6 +61,9 @@ export default function Footer() {
           <div className="footer-bottom-end">
             {/* A plain link, not a router Link: the scheduler is a separate app served at /scheduler. */}
             <a href="/scheduler" className="footer-staff" aria-label="Staff sign-in to the scheduling app">
+              <svg className="footer-staff-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />
+              </svg>
               Staff
             </a>
             <span>Powered by ARS</span>
