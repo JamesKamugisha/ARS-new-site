@@ -99,26 +99,39 @@
   gap: 1.25rem;
 }
 
+/* Filled brand teal so staff can spot it. Navy text: white on this teal is too faint to read. */
 .footer-staff {
-  display: inline-block;
-  padding: 0.35rem 0.95rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.4rem;
+  background: var(--teal);
   border-radius: var(--radius-sm);
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.82rem;
-  font-weight: 500;
+  color: var(--navy);
+  font-size: 0.92rem;
+  font-weight: 600;
   letter-spacing: 0.02em;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .footer-staff:hover {
-  border-color: var(--teal);
-  color: var(--white);
+  background: var(--white);
+  transform: translateY(-1px);
 }
 
 .footer-staff:focus-visible {
-  outline: 2px solid var(--teal);
-  outline-offset: 2px;
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.footer-staff-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 @media (max-width: 768px) {
