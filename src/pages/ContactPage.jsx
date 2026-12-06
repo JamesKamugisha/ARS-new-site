@@ -2,9 +2,8 @@ import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import HeroSection from '../components/HeroSection'
 import ImagePlaceholder from '../components/ImagePlaceholder'
+import { serviceAreas } from '../data/serviceAreas'
 import './ContactPage.css'
-
-const locations = ['Auburn', 'Lewiston', 'Portland', 'Gray', 'Augusta', 'Bangor']
 
 const initialForm = { name: '', email: '', phone: '', subject: '', message: '' }
 
@@ -132,7 +131,7 @@ export default function ContactPage() {
             </p>
 
             <div className="contact-locations">
-              {locations.map((loc) => (
+              {serviceAreas.map((loc) => (
                 <span key={loc} className="location-pill">{loc}</span>
               ))}
             </div>
