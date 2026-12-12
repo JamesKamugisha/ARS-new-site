@@ -128,12 +128,28 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
+/* Opens over the page, not in it, so closing never shifts what's under the visitor's finger. */
 .mobile-menu {
   display: none;
   flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - 76px);
+  max-height: calc(100dvh - 76px);
   background: var(--white);
   border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
+}
+
+/* A phone held sideways: the menu is taller than the screen, so let it scroll. Only then, since
+   a scrollbar would otherwise flash while the menu slides open. */
+@media (max-height: 480px) {
+  .mobile-menu {
+    overflow-y: auto;
+  }
 }
 
 .mobile-link {
@@ -152,7 +168,9 @@
   background: var(--ice-soft);
 }
 
-.mobile-cta {
+/* .btn-primary is 100% wide on phones; with these margins that ran off the screen. */
+.mobile-menu .mobile-cta {
+  width: auto;
   margin: 1rem 2rem;
   text-align: center;
   display: block;
