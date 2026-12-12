@@ -23,8 +23,11 @@
 }
 
 /* Home variant */
+/* min-height, never a fixed height: in a short or zoomed-in window the text needs more room,
+   and a fixed height cut off the tagline at the top and the button at the bottom. */
 .hero-home {
-  height: 70vh;
+  min-height: 70vh;
+  padding: 3.5rem 0;
   background: var(--navy);
   display: flex;
   align-items: center;
@@ -56,6 +59,14 @@
   margin-top: 2.5rem;
 }
 
+/* From this width up the menu bar already shows "Join Our Team", so don't repeat it right below.
+   On phones that one is inside the closed menu, so the hero keeps its own. */
+@media (min-width: 769px) {
+  .hero-cta {
+    display: none;
+  }
+}
+
 .hero-orb {
   position: absolute;
   top: -120px;
@@ -74,7 +85,8 @@
 
 /* Page variant */
 .hero-page {
-  height: 320px;
+  min-height: 320px;
+  padding: 1.5rem 0;
   background: var(--navy-mid);
   display: flex;
   align-items: center;
@@ -102,13 +114,12 @@
 /* Responsive */
 @media (max-width: 768px) {
   .hero-home {
-    height: auto;
     min-height: 0;
     padding: 4rem 0 3.5rem;
   }
 
   .hero-page {
-    height: 240px;
+    min-height: 240px;
   }
 
   .hero-page .hero-title {
