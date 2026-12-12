@@ -50,6 +50,12 @@ body {
   line-height: 1.7;
 }
 
+/* Cards that slide in start 40px to the side, which let phones scroll sideways for a moment.
+   clip, not hidden: hidden would stop the sticky sidebar on Join Our Team from sticking. */
+.page {
+  overflow-x: clip;
+}
+
 h1,
 h2,
 h3,
