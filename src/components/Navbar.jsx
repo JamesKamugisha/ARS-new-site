@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import logoMark from '../assets/logo-mark.png'
@@ -15,6 +15,8 @@ export default function Navbar() {
   const location = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const menuButton = useRef(null)
+  const closeMenu = () => setMobileOpen(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10)
@@ -25,6 +27,25 @@ export default function Navbar() {
   useEffect(() => {
     setMobileOpen(false)
   }, [location.pathname])
+
+  // While the menu is open, a tap anywhere else or the Escape key closes it.
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onPointerDown = (e) => {
+      if (!e.target.closest('.mobile-menu, .hamburger')) setMobileOpen(false)
+    }
+    const onKeyDown = (e) => {
+      if (e.key !== 'Escape') return
+      setMobileOpen(false)
+      menuButton.current?.focus()
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [mobileOpen])
 
   return (
     <nav className={`navbar${scrolled ? ' scrolled' : ''}`}>
@@ -54,9 +75,11 @@ export default function Navbar() {
         </Link>
 
         <button
+          ref={menuButton}
           className={`hamburger${mobileOpen ? ' open' : ''}`}
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileOpen}
         >
           <span />
           <span />
@@ -77,12 +100,13 @@ export default function Navbar() {
               <Link
                 key={path}
                 to={path}
+                onClick={closeMenu}
                 className={`mobile-link${location.pathname === path ? ' active' : ''}`}
               >
                 {label}
               </Link>
             ))}
-            <Link to="/join-our-team" className="btn-primary mobile-cta">
+            <Link to="/join-our-team" onClick={closeMenu} className="btn-primary mobile-cta">
               Join Our Team
             </Link>
           </motion.div>
